@@ -1,5 +1,6 @@
 {%
   laika.firstHeaderAsTitle = false
+  laika.template = "/helium/templates/landing.template.html"
 %}
 
 The Cats library provides tools for functional programming in [Scala](https://scala-lang.org). Add Cats to your project to:

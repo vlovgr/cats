@@ -282,14 +282,12 @@ lazy val docs = project
   .in(file("site"))
   .enablePlugins(TypelevelSitePlugin)
   .settings {
-    import laika.ast.Icon
     import laika.ast.Image
     import laika.ast.InlineSVGIcon
     import laika.ast.LengthUnit.em
     import laika.ast.LengthUnit.px
     import laika.ast.Path.Root
     import laika.ast.Styles
-    import laika.ast.SVGSymbolIcon
     import laika.config.ApiLinks
     import laika.config.LinkConfig
     import laika.helium.config.ButtonLink
@@ -324,13 +322,37 @@ lazy val docs = project
       },
       tlSiteHelium := {
         val gitHubUrl = "https://github.com/typelevel/cats"
+        val apiUrl = s"https://www.javadoc.io/doc/org.typelevel/cats-docs_2.13/${mdocVariables.value("VERSION")}/"
+
+        val apiIcon = InlineSVGIcon(
+          """<svg class="svg-icon" width="100%" height="100%" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg">
+            |  <g class="svg-shape">
+            |    <path d="M9.293 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4.707A1 1 0 0 0 13.707 4L10 .293A1 1 0 0 0 9.293 0M9.5 3.5v-2l3 3h-2a1 1 0 0 1-1-1M6.646 7.646a.5.5 0 1 1 .708.708L5.707 10l1.647 1.646a.5.5 0 0 1-.708.708l-2-2a.5.5 0 0 1 0-.708zm2.708 0 2 2a.5.5 0 0 1 0 .708l-2 2a.5.5 0 0 1-.708-.708L10.293 10 8.646 8.354a.5.5 0 1 1 .708-.708"/>
+            |  </g>
+            |</svg>""".stripMargin,
+          Some("API Documentation"),
+          Styles("api")
+        )
+
+        val gitHubIcon = HeliumIcon.github match {
+          case icon: InlineSVGIcon => icon.copy(title = Some("GitHub"))
+          case icon                => icon
+        }
+
+        val discordIcon = InlineSVGIcon(
+          """<svg class="svg-icon" width="100%" height="100%" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg">
+            |  <g class="svg-shape">
+            |    <path d="M13.545 2.907a13.2 13.2 0 0 0-3.257-1.011.05.05 0 0 0-.052.025c-.141.25-.297.577-.406.833a12.2 12.2 0 0 0-3.658 0 8 8 0 0 0-.412-.833.05.05 0 0 0-.052-.025c-1.125.194-2.22.534-3.257 1.011a.04.04 0 0 0-.021.018C.356 6.024-.213 9.047.066 12.032q.003.022.021.037a13.3 13.3 0 0 0 3.995 2.02.05.05 0 0 0 .056-.019q.463-.63.818-1.329a.05.05 0 0 0-.01-.059l-.018-.011a9 9 0 0 1-1.248-.595.05.05 0 0 1-.02-.066l.015-.019q.127-.095.248-.195a.05.05 0 0 1 .051-.007c2.619 1.196 5.454 1.196 8.041 0a.05.05 0 0 1 .053.007q.121.1.248.195a.05.05 0 0 1-.004.085 8 8 0 0 1-1.249.594.05.05 0 0 0-.03.03.05.05 0 0 0 .003.041c.24.465.515.909.817 1.329a.05.05 0 0 0 .056.019 13.2 13.2 0 0 0 4.001-2.02.05.05 0 0 0 .021-.037c.334-3.451-.559-6.449-2.366-9.106a.03.03 0 0 0-.02-.019m-8.198 7.307c-.789 0-1.438-.724-1.438-1.612s.637-1.613 1.438-1.613c.807 0 1.45.73 1.438 1.613 0 .888-.637 1.612-1.438 1.612m5.316 0c-.788 0-1.438-.724-1.438-1.612s.637-1.613 1.438-1.613c.807 0 1.451.73 1.438 1.613 0 .888-.631 1.612-1.438 1.612"/>
+            |  </g>
+            |</svg>""".stripMargin,
+          Some("Discord"),
+          Styles("discord")
+        )
+
         val projectLinks = List(
-          TextLink.external(
-            s"https://www.javadoc.io/doc/org.typelevel/cats-docs_2.13/${mdocVariables.value("VERSION")}/",
-            "API"
-          ),
-          TextLink.external("https://discord.gg/fjqZMuqzAp", "Discord"),
-          IconLink.external(gitHubUrl, HeliumIcon.github)
+          IconLink.external(apiUrl, apiIcon),
+          IconLink.external(gitHubUrl, gitHubIcon),
+          IconLink.external("https://discord.gg/fjqZMuqzAp", discordIcon)
         )
 
         Helium.defaults
@@ -346,12 +368,12 @@ lazy val docs = project
             version = Some(version.value)
           )
           .site
-          .themeColors( // TODO
+          .themeColors(
             primary = Color.hex("3a1819"),
-            secondary = Color.hex("a44c06"),
-            primaryMedium = Color.hex("e4c7b7"),
-            primaryLight = Color.hex("fcf3ee"),
-            text = Color.hex("161616"),
+            secondary = Color.hex("ad2e37"),
+            primaryMedium = Color.hex("eaccce"),
+            primaryLight = Color.hex("f8f2f3"),
+            text = Color.hex("24292e"),
             background = Color.hex("ffffff"),
             bgGradient = (Color.hex("3a1819"), Color.hex("47211b"))
           )
@@ -359,7 +381,7 @@ lazy val docs = project
           .syntaxHighlightingColors(
             base = ColorQuintet(
               Color.hex("f8f8f8"), // background
-              Color.hex("6f6f5f"), // comments
+              Color.hex("999988"), // comments
               Color.hex("333333"), // punctuation
               Color.hex("333333"), // identifiers
               Color.hex("333333") // unclassified
@@ -368,7 +390,7 @@ lazy val docs = project
               Color.hex("999999"), // substitutions, annotations
               Color.hex("333333"), // keywords, escape sequences
               Color.hex("990000"), // declaration names
-              Color.hex("007070"), // literals
+              Color.hex("dd1144"), // literals
               Color.hex("445588") // types
             )
           )
@@ -413,18 +435,15 @@ lazy val docs = project
           )
           .site
           .landingPage(
-            logo = Some(Image.internal(Root / "img" / "cats-logo.svg", height = Some(px(199)), alt = Some(""))),
+            logo = Some(Image.internal(Root / "img" / "cats-logo.svg", height = Some(px(150)), alt = Some(""))),
             title = Some("Cats"),
             subtitle = Some("Functional Abstractions for Scala"),
             latestReleases = tlLatestVersion.value.toList.map(ReleaseInfo("Latest Release", _)),
             license = Some("MIT"),
             titleLinks = Seq(
               ButtonLink.internal(Root / "intro.md", "Documentation"),
-
-              TextLink.external("https://discord.gg/6jecKqNzPB", "Discord"),
-              IconLink.external(gitHubUrl, HeliumIcon.github)
+              LinkGroup.create(projectLinks.head, projectLinks.tail: _*)
             ),
-
             linkPanel = Some(
               LinkPanel(
                 "Documentation",
@@ -432,13 +451,6 @@ lazy val docs = project
                 TextLink.internal(Root / "jump_start_guide.md", "Jump Start Guide"),
                 TextLink.internal(Root / "datatypes" / "index.md", "Data Types"),
                 TextLink.internal(Root / "typeclasses" / "index.md", "Type Classes")
-              )
-            ),
-            projectLinks = Seq(
-              TextLink.external(s"https://github.com/typelevel/cats/releases", "Releases"),
-              TextLink.external(
-                s"https://www.javadoc.io/doc/org.typelevel/cats-docs_2.13/${mdocVariables.value("VERSION")}/",
-                "API"
               )
             )
           )
